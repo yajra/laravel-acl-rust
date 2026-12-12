@@ -1,0 +1,35 @@
+name: CI
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      commit:
+        description: Release commit to check
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s .github/scripts
+      - run: python3 -B tests/schema.py
+      - run: cargo fmt --all --check
+      - run: rustfmt --edition 2024 --check database/migrations/*.rs examples/sqlite/database/migrations/*.rs
+      - run: cargo test --locked -p laravel-acl
+      - run: cargo test --locked -p laravel-acl --no-default-features
+      - run: cargo test --locked -p laravel-acl --no-default-features --features framework
+      - run: cargo clippy --locked -p laravel-acl --no-default-features --all-targets -- -D warnings
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo run --locked --example posts
+      - run: cargo run --locked -p acl-demo -- acl:demo
+      - run: cargo package --locked -p laravel-acl --features framework

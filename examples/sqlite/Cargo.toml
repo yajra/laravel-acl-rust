@@ -1,0 +1,9 @@
+[package]
+name = "acl-demo"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+laravel-acl = { path = "../..", features = ["framework"] }
+laravel = { package = "laravel-rust", version = "=0.3.0", default-features = false, features = ["database-sqlite", "minijinja"] }
