@@ -11,6 +11,22 @@ use laravel::{
 
 db::migrations!(fn migrations = "database/migrations");
 
+/// Registers [`DatabaseAcl`] and the ACL migration with Laravel for Rust.
+///
+/// Enable the `framework` feature and configure SQLite as the default connection.
+/// Run your application's users migration before the ACL migration.
+///
+/// ```no_run
+/// use laravel_acl::framework::AclServiceProvider;
+///
+/// fn main() -> std::process::ExitCode {
+///     laravel::Application::configure()
+///         .with_providers(|providers| {
+///             providers.add(AclServiceProvider);
+///         })
+///         .run()
+/// }
+/// ```
 pub struct AclServiceProvider;
 impl ServiceProvider for AclServiceProvider {
     fn register(&self, app: &mut Registrar) {
@@ -19,6 +35,10 @@ impl ServiceProvider for AclServiceProvider {
     }
 }
 
+/// SQLite-backed role and permission operations registered by [`AclServiceProvider`].
+///
+/// Inject this service in handlers. Use [`Self::snapshot`] for one authenticated
+/// user at a time and read a new snapshot after changing grants or memberships.
 pub struct DatabaseAcl;
 
 fn sql_id(id: Id) -> Result<i64> {

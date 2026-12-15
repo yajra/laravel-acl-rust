@@ -6,6 +6,9 @@ license = "MIT"
 repository = "https://github.com/yajra/laravel-acl-rust"
 description = "Roles and permissions for Laravel for Rust"
 
+[package.metadata.docs.rs]
+features = ["framework"]
+
 [features]
 default = []
 framework = ["dep:laravel"]
