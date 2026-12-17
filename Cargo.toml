@@ -14,7 +14,7 @@ default = []
 framework = ["dep:laravel"]
 
 [dependencies]
-laravel = { package = "laravel-rust", version = "=0.3.0", optional = true, default-features = false, features = ["database-sqlite"] }
+laravel = { package = "laravel-rust", version = "0.4.0", optional = true, default-features = false, features = ["database-sqlite"] }
 
 [profile.dev]
 debug = 0

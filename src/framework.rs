@@ -1,4 +1,4 @@
-//! SQLite-backed authorization for Laravel 0.3.0. Read from the current transaction
+//! SQLite-backed authorization for Laravel. Read from the current transaction
 //! for each decision so a revoked grant cannot survive in a long-lived worker.
 use crate::{Acl, Changes, Id, Permission, Role, Rule, Target};
 use laravel::{
