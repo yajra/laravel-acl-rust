@@ -6,7 +6,7 @@ Roles and permissions for Rust, ported from [yajra/laravel-acl 13.1.0](https://g
 
 ## Installation
 
-Choose one configuration for your application's `Cargo.toml`. For the optional Laravel integration, use `laravel-acl` 0.2.x with Laravel 0.4.x or `laravel-acl` 0.1.x with Laravel 0.3.0.
+Choose one configuration for your application's `Cargo.toml`. For the optional Laravel integration, use `laravel-acl` 0.2.x with Laravel 0.5.x or `laravel-acl` 0.1.x with Laravel 0.3.0.
 
 ### In-memory ACL
 
@@ -22,7 +22,7 @@ Enable `framework` to use `AclServiceProvider` and `DatabaseAcl`. If your app al
 ```toml
 [dependencies]
 laravel-acl = { version = "0.2", features = ["framework"] }
-laravel = { package = "laravel-rust", version = "0.4.0", default-features = false, features = ["database-sqlite"] }
+laravel = { package = "laravel-rust", version = "0.5.0", default-features = false, features = ["database-sqlite"] }
 ```
 
 ## Quick start
